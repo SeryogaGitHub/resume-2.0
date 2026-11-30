@@ -82,7 +82,7 @@ const setDefaultImage = (event) => {
               <div class="logo-text">
                 <div class="logo">
                   <img
-                      :src="logos[`/src/assets/image/index-page/experience-section/${item.logo}`] || defaultImage"
+                      :src="logos[`/src/assets/image/index-page/experience-section/${item.logo}`]"
                       :alt="item.company"
                       loading="lazy"
                       @error="setDefaultImage"

@@ -104,26 +104,6 @@ export const experienceSection = {
       )
     },
     {
-      id: 2,
-      period: '12.2013 — 2026',
-      logo: 'freelancer.png',
-      position: localized(
-          'Frontend Developer',
-          'Frontend Developer',
-          'Frontend Developer',
-          'Frontend Developer',
-          'Développeur Front-end'
-      ),
-      company: 'Freelance',
-      description: localized(
-          'Десятки проєктів паралельно з основною зайнятістю: верстка та розробка інтерактивних вебінтерфейсів.',
-          'Dozens of projects alongside my main employment, including website development and interactive web interfaces.',
-          'Dziesiątki projektów realizowanych równolegle z główną pracą, obejmujących tworzenie stron i interaktywnych interfejsów internetowych.',
-          'Dutzende Projekte neben meiner Haupttätigkeit, darunter Webentwicklung und die Erstellung interaktiver Weboberflächen.',
-          'Des dizaines de projets réalisés en parallèle de mon activité principale : intégration web et développement d’interfaces interactives.'
-      )
-    },
-    {
       id: 3,
       period: '2015 — 2016',
       logo: 'meets.png',
