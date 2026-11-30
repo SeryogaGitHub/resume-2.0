@@ -1,4 +1,3 @@
-
 const localized = (uk, en, pl, de, fr) => ({
   uk,
   en,
@@ -651,5 +650,58 @@ export const projects = [
     technologies: ['SCSS', 'JavaScript', 'HTML', 'Animation', 'NPM modules'],
     image: 'procurementconference.mhp.ua.webp',
     url: 'https://procurementconference.mhp.ua/'
+  },
+
+  {
+    id: 17,
+    title: 'Teex',
+    year: 2026,
+
+    category: localized(
+        'Промосайт',
+        'Promotional Website',
+        'Strona promocyjna',
+        'Promotionswebsite',
+        'Site promotionnel'
+    ),
+
+    description: localized(
+        'Промосайт бренду Teex, присвячений колекції комфортного повсякденного одягу та одягу для відпочинку. Сайт містить презентацію продукції, переваги бренду, інформацію про екологічність виробництва, відгуки покупців, історію бренду та блок поширених запитань.',
+        'A promotional website for the Teex brand, showcasing comfortable everyday and loungewear collections. The website features product presentations, brand benefits, information about sustainable production, customer reviews, brand story and a frequently asked questions section.',
+        'Strona promocyjna marki Teex, prezentująca kolekcje wygodnej odzieży codziennej i ubrań do wypoczynku. Serwis zawiera prezentację produktów, zalety marki, informacje o zrównoważonej produkcji, opinie klientów, historię marki oraz sekcję najczęściej zadawanych pytań.',
+        'Eine Promotion-Website der Marke Teex, die komfortable Alltags- und Loungewear-Kollektionen präsentiert. Die Website umfasst Produktpräsentationen, Markenvorteile, Informationen zur nachhaltigen Herstellung, Kundenbewertungen, die Markengeschichte und einen FAQ-Bereich.',
+        'Site promotionnel de la marque Teex, présentant des collections de vêtements confortables pour le quotidien et la détente. Le site comprend une présentation des produits, les avantages de la marque, des informations sur la production durable, des avis clients, l’histoire de la marque et une section FAQ.'
+    ),
+
+    seo: {
+      title: localized(
+          'Teex — промосайт бренду комфортного одягу',
+          'Teex — Comfortable Clothing Brand Website',
+          'Teex — strona marki wygodnej odzieży',
+          'Teex — Website für komfortable Kleidung',
+          'Teex — site de vêtements confortables'
+      ),
+
+      description: localized(
+          'Розробка промосайту Teex для презентації колекцій комфортного одягу, продукції бренду, переваг, відгуків покупців та принципів екологічного виробництва.',
+          'Development of the Teex promotional website showcasing comfortable clothing collections, brand products, benefits, customer reviews and sustainable production principles.',
+          'Realizacja strony promocyjnej Teex prezentującej kolekcje wygodnej odzieży, produkty marki, jej zalety, opinie klientów i zasady zrównoważonej produkcji.',
+          'Entwicklung der Teex-Promotion-Website zur Präsentation komfortabler Kleidungskollektionen, Markenprodukte, Vorteile, Kundenbewertungen und nachhaltiger Produktionsprinzipien.',
+          'Développement du site promotionnel Teex présentant des collections de vêtements confortables, les produits de la marque, ses avantages, les avis clients et les principes de production durable.'
+      )
+    },
+
+    technologies: [
+      'SCSS',
+      'JavaScript',
+      'HTML',
+      'Responsive Design',
+      'CSS Animation',
+      'NPM modules',
+      'UI/UX Design'
+    ],
+
+    image: 'teex.webp',
+    url: 'https://seryogagithub.github.io/teex/dist/'
   }
 ];

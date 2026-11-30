@@ -8,6 +8,7 @@ import Header from '@/components/Header.vue';
 import Footer from '@/components/Footer.vue';
 import OpenProjects from '@/components/OpenProjects.vue';
 import ProjectsDetail from '@/components/projects/ProjectsDetail.vue';
+import NotFoundView from '@/views/NotFoundView.vue';
 
 import { projects } from '@/data/projects';
 
@@ -60,8 +61,22 @@ const localizedUrl = (language) => {
 
 // SEO
 const seoHead = computed(() => {
-  if (!project.value?.seo) {
-    return {};
+  // Неіснуючий проєкт
+  if (!project.value) {
+    return {
+      title: '404 — Page Not Found',
+
+      htmlAttrs: {
+        lang: currentLocale.value
+      },
+
+      meta: [
+        {
+          name: 'robots',
+          content: 'noindex, follow'
+        }
+      ]
+    };
   }
 
   const locale = currentLocale.value;
@@ -102,6 +117,10 @@ const seoHead = computed(() => {
       {
         name: 'description',
         content: description
+      },
+      {
+        name: 'robots',
+        content: 'index, follow'
       },
       {
         property: 'og:type',
@@ -162,7 +181,9 @@ useHead(seoHead);
 </script>
 
 <template>
-  <div class="page">
+  <NotFoundView v-if="!project" />
+
+  <div v-else class="page">
     <Header />
 
     <main class="main-content">
