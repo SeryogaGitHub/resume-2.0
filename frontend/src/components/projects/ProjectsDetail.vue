@@ -24,7 +24,11 @@ const projectImages = import.meta.glob(
 );
 
 const projectImage = (image) => {
-  return projectImages[`/src/assets/image/projects-page/${image}`] || defaultImage;
+  const key = Object.keys(projectImages).find(path =>
+      path.endsWith(`/projects-page/${image}`)
+  );
+
+  return key ? projectImages[key] : defaultImage;
 };
 
 const { locale } = useI18n();
@@ -87,9 +91,16 @@ const content = computed(() => ({
               <p>{{ project.description[locale] }}</p>
             </div>
 
-            <div class="mt-24" v-gsap>
+            <div class="mt-24" v-if="project.url" v-gsap>
               <h4>Link:&nbsp;</h4>
-              <a class="h4 text-red break-word" target="_blank" :href="project.url">{{ project.title }}</a>
+              <a
+                  class="h4 text-red break-word"
+                  target="_blank"
+                  :href="project.url"
+                  rel="noopener noreferrer"
+              >
+                {{ project.title }}
+              </a>
             </div>
           </div>
 

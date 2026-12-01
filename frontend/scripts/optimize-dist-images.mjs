@@ -1,3 +1,4 @@
+
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -48,7 +49,7 @@ async function getFiles(dir) {
   return result;
 }
 
-async function convertImage(input, output, publicPath) {
+async function convertImage(input, output, publicPath, removeOriginal = false) {
   await fs.mkdir(path.dirname(output), { recursive: true });
 
   await sharp(input)
@@ -62,6 +63,11 @@ async function convertImage(input, output, publicPath) {
       publicPath,
       publicPath.replace(imageExtensions, '.webp')
   );
+
+  // Видаляємо оригінал тільки з dist
+  if (removeOriginal) {
+    await fs.unlink(input);
+  }
 
   console.log(`WebP: ${publicPath}`);
 }
@@ -79,11 +85,12 @@ for (const file of distFiles) {
 
   const output = file.replace(imageExtensions, '.webp');
 
-  await convertImage(file, output, `/${relative}`);
+  await convertImage(file, output, `/${relative}`, true);
 }
 
 // 2. Конвертація зображень із src/assets,
 // які використовуються у вигляді звичайних URL
+// Оригінали в src/assets не видаляються
 const sourceFiles = await getFiles(sourceAssetsDir);
 
 for (const file of sourceFiles) {
@@ -102,7 +109,7 @@ for (const file of sourceFiles) {
       .split(path.sep)
       .join('/')}`;
 
-  await convertImage(file, output, publicPath);
+  await convertImage(file, output, publicPath, false);
 }
 
 // 3. Заміна посилань у готових файлах
