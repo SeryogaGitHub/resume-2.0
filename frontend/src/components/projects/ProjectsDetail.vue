@@ -24,11 +24,7 @@ const projectImages = import.meta.glob(
 );
 
 const projectImage = (image) => {
-  const key = Object.keys(projectImages).find(path =>
-      path.endsWith(`/projects-page/${image}`)
-  );
-
-  return key ? projectImages[key] : defaultImage;
+  return projectImages[`/src/assets/image/projects-page/${image}`] || defaultImage;
 };
 
 const { locale } = useI18n();
