@@ -25,7 +25,7 @@ onUnmounted(() => {
 
       <RouterLink
           :to="localePath('/', locale)"
-          class="logo h3">
+          class="logo">
         <img :src="logo" alt="logo">
       </RouterLink>
 

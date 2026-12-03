@@ -688,6 +688,6 @@ export const projects = [
     ],
 
     image: 'lawvare.webp',
-    url: ''
+    url: 'https://seryogagithub.github.io/lawyer/'
   }
 ];
