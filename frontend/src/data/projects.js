@@ -689,5 +689,55 @@ export const projects = [
 
     image: 'lawvare.webp',
     url: 'https://seryogagithub.github.io/lawyer/'
-  }
+  },
+  {
+    id: 17,
+    title: 'myasomarket.com.ua/secrets',
+    year: 2026,
+
+    category: localized(
+        'Промосторінка',
+        'Landing page',
+        'Strona promocyjna',
+        'Landingpage',
+        'Page promotionnelle'
+    ),
+
+    description: localized(
+        'Промосторінка торгової марки «Секрети Шефа» мережі «М’ясомаркет». Презентація асортименту продукції, кулінарних рішень, соусів, приправ, маринадів, товарів для приготування їжі та команди професійних бренд-шефів МХП.',
+        'Promotional landing page for the Secrets of the Chef brand by Myasomarket. Showcasing the product range, culinary solutions, sauces, seasonings, marinades, cooking accessories and the MHP team of professional brand chefs.',
+        'Strona promocyjna marki «Sekrety Szefa Kuchni» sieci Myasomarket. Prezentacja asortymentu produktów, rozwiązań kulinarnych, sosów, przypraw, marynat, akcesoriów kuchennych oraz zespołu profesjonalnych szefów kuchni MHP.',
+        'Landingpage der Marke «Geheimnisse des Küchenchefs» von Myasomarket. Präsentation des Produktsortiments, kulinarischer Lösungen, Saucen, Gewürze, Marinaden, Küchenzubehör und des professionellen Küchenteams von MHP.',
+        'Page promotionnelle de la marque «Secrets du Chef» du réseau Myasomarket. Présentation de la gamme de produits, des solutions culinaires, des sauces, des épices, des marinades, des accessoires de cuisine et de l’équipe de chefs professionnels de MHP.'
+    ),
+
+    seo: {
+      title: localized(
+          'Секрети Шефа — промосторінка бренду М’ясомаркет',
+          'Secrets of the Chef — Myasomarket Brand Landing Page',
+          'Sekrety Szefa Kuchni — strona promocyjna Myasomarket',
+          'Geheimnisse des Küchenchefs — Myasomarket Landingpage',
+          'Secrets du Chef — page promotionnelle Myasomarket'
+      ),
+
+      description: localized(
+          'Промосторінка бренду «Секрети Шефа». Каталог кулінарної продукції, соуси, приправи, маринади, товари для приготування їжі та команда бренд-шефів МХП.',
+          'Secrets of the Chef brand landing page. Culinary product catalogue, sauces, seasonings, marinades, cooking accessories and the MHP team of brand chefs.',
+          'Strona promocyjna marki «Sekrety Szefa Kuchni». Katalog produktów kulinarnych, sosy, przyprawy, marynaty, akcesoria kuchenne i zespół szefów kuchni MHP.',
+          'Landingpage der Marke «Geheimnisse des Küchenchefs». Produktkatalog, Saucen, Gewürze, Marinaden, Küchenzubehör und das Küchenteam von MHP.',
+          'Page promotionnelle de la marque «Secrets du Chef». Catalogue de produits culinaires, sauces, épices, marinades, accessoires de cuisine et équipe de chefs MHP.'
+      )
+    },
+
+    technologies: [
+      'SCSS',
+      'JavaScript',
+      'HTML',
+      'Animation',
+      'NPM modules'
+    ],
+
+    image: 'myasomarket.com.ua-secrets.webp',
+    url: 'https://myasomarket.com.ua/secrets'
+  },
 ];
