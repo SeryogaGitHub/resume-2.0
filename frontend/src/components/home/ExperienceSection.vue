@@ -79,6 +79,7 @@ const setDefaultImage = (event) => {
               v-for="item in content.items"
               :key="item.id"
               class="item"
+              v-gsap
           >
             <div class="detail">
               <div class="logo-text">
