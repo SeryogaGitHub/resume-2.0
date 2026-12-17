@@ -740,4 +740,55 @@ export const projects = [
     image: 'myasomarket.com.ua-secrets.webp',
     url: 'https://myasomarket.com.ua/secrets'
   },
+  {
+    id: 18,
+    title: 'Teex',
+    year: 2026,
+
+    category: localized(
+        'Промосайт',
+        'Promotional website',
+        'Strona promocyjna',
+        'Promotion-Website',
+        'Site promotionnel'
+    ),
+
+    description: localized(
+        'Адаптивний промосайт колекції домашнього одягу. Презентація продукції, її переваг, відгуків покупців та інформації про екологічність виробництва.',
+        'A responsive promotional website for a loungewear collection. Showcasing products, their benefits, customer reviews, and information about sustainable production.',
+        'Responsywna strona promocyjna kolekcji odzieży domowej. Prezentacja produktów, ich zalet, opinii klientów oraz informacji o zrównoważonej produkcji.',
+        'Eine responsive Promotion-Website für eine Loungewear-Kollektion. Präsentation der Produkte, ihrer Vorteile, Kundenbewertungen und Informationen zur nachhaltigen Produktion.',
+        'Site promotionnel adaptatif pour une collection de vêtements d’intérieur. Présentation des produits, de leurs avantages, des avis clients et des informations sur la production durable.'
+    ),
+
+    seo: {
+      title: localized(
+          'Teex — промосайт колекції домашнього одягу',
+          'Teex — Loungewear Promotional Website',
+          'Teex — strona promocyjna odzieży domowej',
+          'Teex — Promotion-Website für Loungewear',
+          'Teex — site promotionnel de vêtements d’intérieur'
+      ),
+
+      description: localized(
+          'Розробка адаптивного промосайту Teex для презентації колекції домашнього одягу з використанням сучасних frontend-технологій.',
+          'Development of the responsive Teex promotional website for showcasing a loungewear collection using modern frontend technologies.',
+          'Stworzenie responsywnej strony promocyjnej Teex prezentującej kolekcję odzieży domowej przy wykorzystaniu nowoczesnych technologii frontendowych.',
+          'Entwicklung einer responsiven Promotion-Website für die Teex-Loungewear-Kollektion mit modernen Frontend-Technologien.',
+          'Développement du site promotionnel adaptatif Teex pour présenter une collection de vêtements d’intérieur à l’aide de technologies frontend modernes.'
+      )
+    },
+
+    technologies: [
+      'HTML',
+      'SCSS',
+      'JavaScript',
+      'Handlebars',
+      'Vite',
+      'NPM modules'
+    ],
+
+    image: 'teex.webp',
+    url: 'https://seryogagithub.github.io/teex/'
+  },
 ];
