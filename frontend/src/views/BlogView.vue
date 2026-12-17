@@ -6,9 +6,6 @@ import OpenProjects from '@/components/OpenProjects.vue';
 import { blog } from '@/data/blog.js';
 import PortfolioAlert from "@/components/PortfolioAlert.vue";
 import BlogCard from "@/components/blog/BlogCard.vue";
-
-console.log(blog);
-
 </script>
 
 <template>
