@@ -36,6 +36,25 @@ const project = computed(() => {
   );
 });
 
+const projectImages = import.meta.glob(
+  '@/assets/image/projects-page/*.{jpg,jpeg,png,webp,avif}',
+  {
+    eager: true,
+    query: '?url',
+    import: 'default'
+  }
+)
+
+const getProjectImageUrl = (image) => {
+  const src = projectImages[
+    `/src/assets/image/projects-page/${image}`
+    ]
+
+  return src
+    ? new URL(src, siteOrigin).href
+    : undefined
+}
+
 // Мова поточного маршруту
 const currentLocale = computed(() => {
   const routeLocale = route.params.locale;
@@ -148,7 +167,7 @@ const seoHead = computed(() => {
       },
       {
         property: 'og:image',
-        content: project.value.image
+        content: getProjectImageUrl(project.value.image)
       },
       ...Object.entries(locales)
           .filter(([language]) => language !== locale)
@@ -171,7 +190,7 @@ const seoHead = computed(() => {
       },
       {
         name: 'twitter:image',
-        content: project.value.image
+        content: getProjectImageUrl(project.value.image)
       }
     ]
   };

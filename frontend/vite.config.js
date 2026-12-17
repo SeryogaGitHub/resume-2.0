@@ -1,6 +1,7 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { imageOptimizer } from './scripts/optimize-dist-images.mjs'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
 const isProduction = process.env.NODE_ENV === 'production'
@@ -10,6 +11,15 @@ export default defineConfig({
 
   plugins: [
     vue(),
+    imageOptimizer({
+      quality: 82,
+      alphaQuality: 90,
+      effort: 5,
+      losslessPng: true,
+      minSavingsPercent: 5,
+      minSavingsBytes: 1024,
+      concurrency: 3
+    }),
     ...(!isProduction ? [vueDevTools()] : []),
   ],
 

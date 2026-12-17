@@ -1,157 +1,178 @@
+import { createHash } from 'node:crypto'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import sharp from 'sharp'
 
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import sharp from 'sharp';
+const raster = /\.(?:jpe?g|png|webp|avif|gif|ico|bmp|tiff?)$/i
+const convertible = /\.(?:jpe?g|png)$/i
+const textAsset = /\.(?:css|html?|m?js|json|xml|webmanifest)$/i
+const hash = data => createHash('sha256').update(data).digest('hex')
+const fmt = bytes => bytes >= 1024 * 1024
+    ? (bytes / 1024 / 1024).toFixed(2) + ' MiB'
+    : (bytes / 1024).toFixed(2) + ' KiB'
+const pct = (before, after) => before ? ((before - after) / before * 100).toFixed(2) + '%' : '0.00%'
+const tone = (color, value) => process.stdout.isTTY ? '\x1b[' + color + 'm' + value + '\x1b[0m' : value
 
-const root = process.cwd();
-const distDir = path.join(root, 'dist');
-const sourceAssetsDir = path.join(root, 'src/assets');
+export function imageOptimizer(options = {}) {
+  const settings = {
+    quality: 82,
+    alphaQuality: 90,
+    effort: 5,
+    losslessPng: true,
+    minSavingsPercent: 5,
+    minSavingsBytes: 1024,
+    concurrency: 3,
+    ...options
+  }
+  const { concurrency, ...conversionSettings } = settings
+  if (!Number.isInteger(concurrency) || concurrency < 1) throw new Error('concurrency must be a positive integer')
+  let cacheDir
+  let enabled = true
+  const fingerprint = JSON.stringify({ version: 1, sharp: sharp.versions.sharp, vips: sharp.versions.vips, ...conversionSettings })
 
-const imageExtensions = /\.(jpe?g|png)$/i;
-const textExtensions = /\.(html|js|css|json|xml|txt|webmanifest)$/i;
+  async function optimize(source, name) {
+    if (!convertible.test(name)) {
+      return { status: 'skipped', reason: 'format preserved', before: source.length, after: source.length }
+    }
 
-// Файли, які не потрібно конвертувати у WebP
-const excludedImages = new Set([
-  'favicon-32x32.png',
-  'favicon-96x96.png',
-  'apple-touch-icon.png',
-  'web-app-manifest-192x192.png',
-  'web-app-manifest-512x512.png'
-]);
+    const key = hash(Buffer.concat([Buffer.from(fingerprint), Buffer.from(path.extname(name).toLowerCase()), source]))
+    const metaPath = path.join(cacheDir, key + '.json')
+    const webpPath = path.join(cacheDir, key + '.webp')
+    try {
+      const cached = JSON.parse(await readFile(metaPath, 'utf8'))
+      if (cached.before === source.length && cached.status === 'converted') {
+        const bytes = await readFile(webpPath)
+        if (bytes.length === cached.after && hash(bytes) === cached.digest) return { ...cached, bytes, cached: true }
+      }
+      if (cached.before === source.length && cached.status === 'skipped') return { ...cached, cached: true }
+    } catch { /* A cache miss or stale cache is harmless. */ }
 
-const converted = new Map();
-
-function isExcluded(file) {
-  return excludedImages.has(path.basename(file).toLowerCase());
-}
-
-async function getFiles(dir) {
-  const result = [];
-
-  let entries;
-
-  try {
-    entries = await fs.readdir(dir, { withFileTypes: true });
-  } catch {
-    return result;
+    const image = sharp(source, { failOn: 'error' })
+    const metadata = await image.metadata()
+    let result
+    if ((metadata.pages || 1) > 1) {
+      result = { status: 'skipped', reason: 'animated/multipage raster', before: source.length, after: source.length }
+    } else {
+      const bytes = await image.autoOrient().webp({
+        quality: settings.quality,
+        alphaQuality: settings.alphaQuality,
+        effort: settings.effort,
+        lossless: settings.losslessPng && /\.png$/i.test(name)
+      }).toBuffer()
+      const saved = source.length - bytes.length
+      const savingsPercent = saved / source.length * 100
+      const accepted = saved > 0 && saved >= settings.minSavingsBytes && savingsPercent >= settings.minSavingsPercent
+      result = accepted
+          ? { status: 'converted', before: source.length, after: bytes.length, digest: hash(bytes), bytes }
+          : { status: 'skipped', reason: saved <= 0 ? 'WebP is not smaller' : 'savings below threshold', before: source.length, after: source.length, candidate: bytes.length }
+    }
+    try {
+      await mkdir(cacheDir, { recursive: true })
+      const { bytes, ...meta } = result
+      if (bytes) await writeFile(webpPath, bytes)
+      await writeFile(metaPath, JSON.stringify(meta))
+    } catch { /* A read-only cache must not prevent the build. */ }
+    return result
   }
 
-  for (const entry of entries) {
-    const fullPath = path.join(dir, entry.name);
-
-    if (entry.isDirectory()) {
-      result.push(...await getFiles(fullPath));
-    } else {
-      result.push(fullPath);
+  return {
+    name: 'image-optimizer',
+    apply: 'build',
+    enforce: 'post',
+    configResolved(config) {
+      cacheDir = path.resolve(config.cacheDir, 'image-optimizer')
+      // Late filename rewriting cannot safely update external source maps.
+      enabled = !config.build.sourcemap
+      if (!enabled) config.logger.warn('[image-optimizer] Source maps enabled; image conversion skipped to preserve maps.')
+    },
+    augmentChunkHash() {
+      return fingerprint
+    },
+    generateBundle: {
+      order: 'post',
+      async handler(_output, bundle) {
+        if (!enabled) return
+        const started = Date.now()
+        const files = Object.entries(bundle).filter(([name, asset]) => asset.type === 'asset' && raster.test(name))
+        console.log(tone(36, '\n[image-optimizer] Checking ' + files.length + ' emitted raster assets'))
+        const replacements = new Map()
+        const results = []
+        let next = 0
+        let done = 0
+        async function worker() {
+          for (;;) {
+            const index = next++
+            if (index >= files.length) return
+            const [name, asset] = files[index]
+            const source = Buffer.from(asset.source)
+            let result
+            try {
+              result = await optimize(source, name)
+            } catch (error) {
+              result = { status: 'error', reason: error.message, before: source.length, after: source.length }
+            }
+            results.push({ name, ...result })
+            const status = result.status.toUpperCase()
+            const color = result.status === 'converted' ? 32 : result.status === 'error' ? 31 : 33
+            const candidate = result.candidate === undefined ? '' : ' (WebP candidate ' + fmt(result.candidate) + ')'
+            console.log(tone(color, '[' + (++done) + '/' + files.length + '] ' + status) + ' ' + name
+                + '  ' + fmt(result.before) + ' → ' + fmt(result.after)
+                + '  saved ' + pct(result.before, result.after)
+                + (result.reason ? ' — ' + result.reason : '') + candidate + (result.cached ? ' [cache]' : ''))
+          }
+        }
+        await Promise.all(Array.from({ length: Math.min(concurrency, files.length) }, worker))
+        for (const result of results) {
+          if (result.status !== 'converted') continue
+          const stem = result.name.replace(/\.[^.]+$/, '')
+          const newName = stem + '-' + result.digest.slice(0, 10) + '.webp'
+          if (bundle[newName]) {
+            console.warn('[image-optimizer] Output name collision, original retained: ' + result.name)
+            result.status = 'error'
+            result.after = result.before
+            continue
+          }
+          // Emit a properly named Rollup asset, then rewrite Vite-generated URLs.
+          this.emitFile({ type: 'asset', fileName: newName, source: result.bytes })
+          replacements.set(result.name, newName)
+          delete bundle[result.name]
+        }
+        if (replacements.size) {
+          this.emitFile({
+            type: 'asset',
+            fileName: '.image-replacements.json',
+            source: JSON.stringify(
+                Object.fromEntries(replacements)
+            )
+          })
+        }
+        // Vite's emitted names are unique, hashed paths. Relative CSS/JS URLs may
+        // use only the basename, so update both full and relative references.
+        const pairs = [...replacements].flatMap(([oldName, newName]) => {
+          const oldBase = path.posix.basename(oldName)
+          const newBase = path.posix.basename(newName)
+          return [[oldName, newName], [encodeURI(oldName), encodeURI(newName)],
+            [oldBase, newBase], [encodeURIComponent(oldBase), encodeURIComponent(newBase)]]
+        }).sort((a, b) => b[0].length - a[0].length)
+        const rewrite = text => {
+          for (const [from, to] of pairs) if (from !== to) text = text.replaceAll(from, to)
+          return text
+        }
+        if (pairs.length) for (const [name, item] of Object.entries(bundle)) {
+          if (item.type === 'chunk') item.code = rewrite(item.code)
+          else if (textAsset.test(name)) item.source = rewrite(typeof item.source === 'string' ? item.source : Buffer.from(item.source).toString('utf8'))
+        }
+        const total = results.reduce((acc, result) => {
+          acc.before += result.before
+          acc.after += result.after
+          acc[result.status]++
+          return acc
+        }, { before: 0, after: 0, converted: 0, skipped: 0, error: 0 })
+        console.log(tone(36, '[image-optimizer] SUMMARY'))
+        console.log('  Checked: ' + files.length + ' | Converted: ' + total.converted + ' | Skipped: ' + total.skipped + ' | Errors: ' + total.error)
+        console.log('  ' + fmt(total.before) + ' → ' + fmt(total.after) + ' | Saved ' + fmt(total.before - total.after) + ' (' + pct(total.before, total.after) + ')')
+        console.log('  Time: ' + ((Date.now() - started) / 1000).toFixed(2) + ' s\n')
+      }
     }
   }
-
-  return result;
 }
-
-async function convertImage(input, output, publicPath, removeOriginal = false) {
-  await fs.mkdir(path.dirname(output), { recursive: true });
-
-  await sharp(input)
-      .webp({
-        quality: 82,
-        effort: 6
-      })
-      .toFile(output);
-
-  converted.set(
-      publicPath,
-      publicPath.replace(imageExtensions, '.webp')
-  );
-
-  // Видаляємо оригінал тільки з dist
-  if (removeOriginal) {
-    await fs.unlink(input);
-  }
-
-  console.log(`WebP: ${publicPath}`);
-}
-
-// 1. Конвертація зображень, які вже потрапили в dist
-const distFiles = await getFiles(distDir);
-
-for (const file of distFiles) {
-  if (!imageExtensions.test(file)) continue;
-  if (isExcluded(file)) continue;
-
-  const relative = path.relative(distDir, file)
-      .split(path.sep)
-      .join('/');
-
-  const output = file.replace(imageExtensions, '.webp');
-
-  await convertImage(file, output, `/${relative}`, true);
-}
-
-// 2. Конвертація зображень із src/assets,
-// які використовуються у вигляді звичайних URL
-// Оригінали в src/assets не видаляються
-const sourceFiles = await getFiles(sourceAssetsDir);
-
-for (const file of sourceFiles) {
-  if (!imageExtensions.test(file)) continue;
-  if (isExcluded(file)) continue;
-
-  const relative = path.relative(sourceAssetsDir, file);
-
-  const output = path.join(
-      distDir,
-      'src/assets',
-      relative.replace(imageExtensions, '.webp')
-  );
-
-  const publicPath = `/src/assets/${relative
-      .split(path.sep)
-      .join('/')}`;
-
-  await convertImage(file, output, publicPath, false);
-}
-
-// 3. Заміна посилань у готових файлах
-const outputFiles = await getFiles(distDir);
-
-let changedReferences = 0;
-
-const replacements = [...converted.entries()]
-    .sort((a, b) => b[0].length - a[0].length);
-
-for (const file of outputFiles) {
-  if (!textExtensions.test(file)) continue;
-
-  let content = await fs.readFile(file, 'utf8');
-  let changed = false;
-
-  content = content.replace(
-      /([^"'()\s<>;,]+)\.(jpe?g|png)([?#][^"'()\s<>;,]*)?/gi,
-      (match, url, ext, suffix = '') => {
-        if (/^https?:\/\//i.test(url)) return match;
-
-        const original = `${url}.${ext}`;
-
-        const entry = replacements.find(([source]) =>
-            original.endsWith(source)
-        );
-
-        if (!entry) return match;
-
-        changed = true;
-        changedReferences++;
-
-        return `${url}.webp${suffix}`;
-      }
-  );
-
-  if (changed) {
-    await fs.writeFile(file, content, 'utf8');
-  }
-}
-
-console.log('');
-console.log('Оптимізацію зображень завершено.');
-console.log(`Створено WebP: ${converted.size}`);
-console.log(`Замінено посилань: ${changedReferences}`);

@@ -23,14 +23,17 @@ const content = computed(() => ({
 }));
 
 // Images
-const logos = import.meta.glob(
-    '/src/assets/image/index-page/experience-section/*',
-    {
-      eager: true,
-      import: 'default',
-      query: '?url'
-    }
+const Images = import.meta.glob(
+  '@img/index-page/experience-section/*.{jpg,jpeg,png,webp,avif,svg}',
+  {
+    eager: true,
+    import: 'default'
+  }
 );
+
+const Image = (image) => {
+  return Images[`/src/assets/image/index-page/experience-section/${image}`] || defaultImage;
+};
 
 const setDefaultImage = (event) => {
   event.target.onerror = null;
@@ -76,13 +79,12 @@ const setDefaultImage = (event) => {
               v-for="item in content.items"
               :key="item.id"
               class="item"
-              v-gsap
           >
             <div class="detail">
               <div class="logo-text">
                 <div class="logo">
                   <img
-                      :src="logos[`/src/assets/image/index-page/experience-section/${item.logo}`]"
+                      :src="Image(item.logo)"
                       :alt="item.company"
                       loading="lazy"
                       @error="setDefaultImage"

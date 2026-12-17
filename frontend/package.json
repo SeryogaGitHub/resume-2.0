@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite --open",
     "build": "vite-ssg build",
-    "postbuild": "node scripts/optimize-dist-images.mjs && node -e \"require('node:fs').copyFileSync('dist/index.html', 'dist/404.html')\"",
+    "postbuild": "node scripts/fix-ssg-images.mjs && node -e \"require('node:fs').copyFileSync('dist/index.html', 'dist/404.html')\" && npm run check:assets",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "test:images": "node --test tests/image-optimizer.test.mjs",
+    "check:assets": "node scripts/check-dist-assets.mjs"
   },
   "dependencies": {
     "animate.css": "^4.1.1",

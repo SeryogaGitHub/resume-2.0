@@ -1,4 +1,3 @@
-
 import fs from 'node:fs';
 
 const sitemapPath = 'public/sitemap.xml';
