@@ -109,10 +109,9 @@ const content = computed(() => ({
           class="items align-center"
       >
         <ProjectsCard
-            v-for="(project, index) in props.projects"
-            v-show="index < 4"
-            :key="project.id"
-            :project="project"
+          v-for="project in props.projects.slice(-4)"
+          :key="project.id"
+          :project="project"
         />
       </div>
 
