@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, nextTick, onUnmounted } from 'vue';
+import { ref, watch, nextTick, onBeforeUnmount } from 'vue';
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 
@@ -15,77 +15,96 @@ defineProps({
 const isOpen = ref(false);
 const content = ref(null);
 
-let split;
-let animation;
+let split = null;
+let animation = null;
+let runId = 0;
+
+const destroy = () => {
+  animation?.kill();
+  split?.revert();
+
+  animation = null;
+  split = null;
+};
 
 watch(isOpen, async (value) => {
-  if (!value) {
-    animation?.kill();
-    split?.revert();
-    split = null;
-    return;
-  }
+  const id = ++runId;
+
+  destroy();
+
+  if (!value) return;
 
   await nextTick();
   await document.fonts.ready;
 
-  if (!content.value) return;
-
-  split?.revert();
+  if (!isOpen.value || id !== runId || !content.value) return;
 
   const text = content.value.querySelector('.accordion-text p');
 
   if (!text) return;
 
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
   split = SplitText.create(text, {
-    type: 'chars',
-    charsClass: 'char'
+    type: 'words,chars',
+    tag: 'span',
+    wordsClass: 'accordion-word',
+    charsClass: 'accordion-char',
+    aria: 'auto'
   });
 
-  animation = gsap.from(split.chars, {
-    opacity: 0,
-    y: 30,
-    rotationX: 50,
-    scale: 0.4,
-    duration: 0.3,
-    ease: 'back.out(1.7)',
-    stagger: 0.02,
-    onComplete: () => {
-      split?.revert();
-      split = null;
+  animation = gsap.fromTo(
+    split.chars,
+    {
+      opacity: 0,
+      y: 30,
+      rotationX: 50,
+      scale: 0.4
+    },
+    {
+      opacity: 1,
+      y: 0,
+      rotationX: 0,
+      scale: 1,
+      duration: 0.3,
+      ease: 'back.out(1.7)',
+      stagger: 0.02
     }
-  });
+  );
 });
 
-onUnmounted(() => {
-  animation?.kill();
-  split?.revert();
+onBeforeUnmount(() => {
+  runId++;
+  destroy();
 });
 </script>
 
 <template>
   <div class="accordion">
     <button
-        class="accordion-header"
-        :aria-expanded="isOpen"
-        @click="isOpen = !isOpen"
+      type="button"
+      class="accordion-header"
+      :aria-expanded="isOpen"
+      @click="isOpen = !isOpen"
     >
       <span>{{ title }}</span>
 
       <span
-          class="accordion-icon"
-          :class="{ 'is-open': isOpen }"
-          aria-hidden="true"
+        class="accordion-icon"
+        :class="{ 'is-open': isOpen }"
+        aria-hidden="true"
       >
         +
       </span>
     </button>
 
     <div
-        ref="content"
-        class="accordion-content"
-        :class="{ 'is-open': isOpen }"
-        :inert="!isOpen"
+      ref="content"
+      class="accordion-content"
+      :class="{ 'is-open': isOpen }"
+      :inert="!isOpen"
     >
       <div class="accordion-inner">
         <div class="accordion-text">
@@ -95,7 +114,3 @@ onUnmounted(() => {
     </div>
   </div>
 </template>
-
-<style lang="scss" scoped>
-
-</style>
