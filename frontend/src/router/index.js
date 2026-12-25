@@ -38,16 +38,6 @@ export const routes = [
     component: AboutView
   },
   {
-    path: `${localePrefix}/blog`,
-    name: 'blog',
-    component: BlogView
-  },
-  {
-    path: `${localePrefix}/blog/:id`,
-    name: 'blog-detail',
-    component: BlogDetailView
-  },
-  {
     path: `${localePrefix}/contact`,
     name: 'contact',
     component: ContactView
