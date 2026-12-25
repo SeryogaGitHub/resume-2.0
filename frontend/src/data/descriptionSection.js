@@ -11,7 +11,7 @@ export const descriptionSection = {
     {
       id: 2,
       label: localized('Зарплата:', 'Salary:', 'Wynagrodzenie:', 'Gehaltsvorstellung:', 'Prétentions salariales :'),
-      value: localized('$1500', '$1500', '$1500', '€1500', '1 500 $')
+      value: localized('$900', '$900', '$900', '€900', '900 $')
     },
     {
       id: 3,

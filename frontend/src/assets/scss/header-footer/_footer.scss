@@ -114,9 +114,9 @@
       padding: 0;
       text-align: left!important;
       transform: scale(1);
-      box-shadow: initial;
 
       &:hover{
+        box-shadow: initial;
         background: initial;
         color: $white;
       }

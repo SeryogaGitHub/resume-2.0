@@ -13,17 +13,12 @@
   .list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid $border-color;
+    border-left: 1px solid $border-color;
 
     @include m(768px){
       grid-template-columns: repeat(2, 1fr);
     }
-
-    @include m(768px){
-      grid-template-columns: repeat(1, 1fr);
-    }
-
-    border-top: 1px solid $border-color;
-    border-left: 1px solid $border-color;
 
     .item{
       display: flex;
@@ -40,7 +35,7 @@
 
   .skill-detail{
     border-right: 1px solid $border-color;
-    border-bottom: 1px solid $border-color;
+    border-top: 1px solid $border-color;
     padding: 24px;
     height: 100%;
   }
