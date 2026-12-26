@@ -1,4 +1,6 @@
 <script setup>
+// TODO: Підключити після інтеграції API.
+
 import Header from '@/components/Header.vue';
 import Footer from '@/components/Footer.vue';
 import OpenProjects from '@/components/OpenProjects.vue';

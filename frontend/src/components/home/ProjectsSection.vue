@@ -5,7 +5,6 @@ import {RouterLink} from 'vue-router';
 
 import ProjectsCard from './ProjectsCard.vue';
 import {projectsSection} from '@data/projectsSection';
-import {messages} from '@data/messages';
 import {buttons} from '@data/buttons';
 import {localePath} from "@/components/utils/localePath.js";
 
@@ -13,14 +12,6 @@ const props = defineProps({
   projects: {
     type: Array,
     required: true
-  },
-  loading: {
-    type: Boolean,
-    default: false
-  },
-  error: {
-    type: String,
-    default: ''
   }
 });
 
@@ -29,8 +20,7 @@ const {locale} = useI18n();
 const content = computed(() => ({
   title: projectsSection.title[locale.value],
   description: projectsSection.description[locale.value],
-  allProjects: buttons.allProjects[locale.value],
-  loading: messages.loading[locale.value]
+  allProjects: buttons.allProjects[locale.value]
 }));
 </script>
 
@@ -96,18 +86,7 @@ const content = computed(() => ({
         </div>
       </header>
 
-      <p v-if="loading">
-        {{ content.loading }}
-      </p>
-
-      <p v-else-if="error">
-        {{ error }}
-      </p>
-
-      <div
-          v-else
-          class="items align-center"
-      >
+      <div class="items align-center">
         <ProjectsCard
           v-for="project in props.projects.slice(-4)"
           :key="project.id"
