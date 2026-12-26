@@ -7,11 +7,14 @@ import ExperienceSection from "@/components/home/ExperienceSection.vue";
 import Footer from "@/components/Footer.vue";
 import WhoIAm from "@/components/home/WhoIAm.vue";
 import FAQSection from "@/components/home/FAQSection.vue";
-import { projects } from '@/data/projects';
-import { skills, skillsSection } from '@/data/skills.js';
+import { projects } from '@data/projects';
+import { faqSection } from '@data/faqSection.js';
+import { skills, skillsSection } from '@data/skills.js';
 import { useSeo } from '@/composables/useSeo';
 
-useSeo('home');
+useSeo('home', {
+  faq: faqSection.items
+});
 </script>
 
 <template>
