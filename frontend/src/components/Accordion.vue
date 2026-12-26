@@ -5,14 +5,20 @@ import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(SplitText);
 
-defineProps({
+const props = defineProps({
   title: {
     type: String,
     required: true
+  },
+
+  isOpen: {
+    type: Boolean,
+    default: false
   }
 });
 
-const isOpen = ref(false);
+const emit = defineEmits(['toggle']);
+
 const content = ref(null);
 
 let split = null;
@@ -27,7 +33,7 @@ const destroy = () => {
   split = null;
 };
 
-watch(isOpen, async (value) => {
+watch(() => props.isOpen, async (value) => {
   const id = ++runId;
 
   destroy();
@@ -37,7 +43,7 @@ watch(isOpen, async (value) => {
   await nextTick();
   await document.fonts.ready;
 
-  if (!isOpen.value || id !== runId || !content.value) return;
+  if (!props.isOpen || id !== runId || !content.value) return;
 
   const text = content.value.querySelector('.accordion-text p');
 
@@ -87,7 +93,7 @@ onBeforeUnmount(() => {
       type="button"
       class="accordion-header"
       :aria-expanded="isOpen"
-      @click="isOpen = !isOpen"
+      @click="emit('toggle')"
     >
       <span>{{ title }}</span>
 

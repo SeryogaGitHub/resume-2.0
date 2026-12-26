@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import {ref, computed, watch} from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import Accordion from '@/components/Accordion.vue';
@@ -17,6 +17,18 @@ const content = computed(() => ({
     description: item.description[locale.value]
   }))
 }));
+
+const openedId = ref(null);
+
+const toggleAccordion = id => {
+  openedId.value = openedId.value === id
+    ? null
+    : id;
+};
+
+watch(locale, () => {
+  openedId.value = null;
+});
 </script>
 
 <template>
@@ -54,10 +66,12 @@ const content = computed(() => ({
 
         <div class="accordion-list">
           <Accordion
-              v-for="item in content.items"
-              :key="locale"
-              v-gsap
-              :title="item.title"
+            v-for="item in content.items"
+            :key="`${locale}-${item.id}`"
+            v-gsap
+            :title="item.title"
+            :is-open="openedId === item.id"
+            @toggle="toggleAccordion(item.id)"
           >
             <p>
               {{ item.description }}
