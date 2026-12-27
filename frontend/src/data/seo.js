@@ -113,5 +113,5 @@ export const seo = {
         'Seite nicht gefunden. Entdecken Sie das Portfolio, die Projekte und Leistungen des Webentwicklers Serhii Lypianets oder kehren Sie zur Startseite zurück.',
         'Page introuvable. Découvrez le portfolio, les projets et les services du développeur web Serhii Lypianets ou retournez à l’accueil.'
     )
-  },
+  }
 };

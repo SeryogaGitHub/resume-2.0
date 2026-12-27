@@ -59,8 +59,8 @@ const localizedSkills = computed(() =>
       <BaseList :items="localizedSkills" :count="6">
         <template #default="{ item }">
           <div class="skill-detail" v-gsap>
-            <h4>{{ item.name }}</h4>
-            <h5>{{ item.experience }}</h5>
+            <h3 class="h4">{{ item.name }}</h3>
+            <h4 class="h5">{{ item.experience }}</h4>
           </div>
         </template>
       </BaseList>

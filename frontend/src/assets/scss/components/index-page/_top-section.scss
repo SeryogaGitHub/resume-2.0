@@ -10,6 +10,11 @@
   .image{
     max-width: 760px;
 
+    img {
+      width: 100%;
+      height: auto;
+    }
+
     @include m(1024px){
       max-width: 460px;
     }

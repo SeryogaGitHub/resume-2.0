@@ -7,6 +7,7 @@ import { seo } from '@data/seo';
 import { breadcrumbs } from '@data/breadcrumbs';
 
 const siteOrigin = 'https://seryogagithub.github.io';
+const siteName = 'Serhii Lypianets — Web Developer';
 
 const locales = {
   uk: 'uk_UA',
@@ -18,46 +19,59 @@ const locales = {
 
 const supportedLocales = Object.keys(locales);
 
-// Отримання локалізованого значення
+// Отримання локалізованого непорожнього тексту
 function getLocalized(value, locale) {
-  if (typeof value === 'string' || Array.isArray(value)) {
-    return value;
-  }
+  const text = typeof value === 'string'
+      ? value
+      : value?.[locale];
 
-  return value?.[locale];
+  return typeof text === 'string' && text.trim()
+      ? text
+      : undefined;
+}
+
+// Абсолютна HTTP(S)-адреса SEO-зображення
+function getImageUrl(image, baseUrl) {
+  if (!image) return undefined;
+
+  try {
+    const url = new URL(image, baseUrl);
+
+    return ['http:', 'https:'].includes(url.protocol)
+        ? url.href
+        : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export function useSeo(page = 'home', options = {}) {
   const route = useRoute();
 
   const head = computed(() => {
-
-    // Визначаємо тип сторінки
     const isProject = page === 'project';
 
-    // Поточний проєкт
+    // Поточний проєкт або статичні SEO-дані
     const project = isProject
         ? toValue(options.project)
         : null;
 
-    // Джерело SEO-даних
     const content = isProject
         ? project
         : seo[page];
 
-    // Визначаємо мову безпосередньо з URL
+    // Мова поточного маршруту
     const routeLocale = route.params.locale;
 
     const currentLocale = supportedLocales.includes(routeLocale)
         ? routeLocale
         : 'uk';
 
-    // Неіснуюча сторінка або проєкт
-    if (!content) {
-      if (!isProject) return {};
-
+    // 404: не генеруємо JSON-LD, canonical і hreflang
+    if (page === 'notFound' || !content) {
       return {
-        title: '404 — Page Not Found',
+        title: getLocalized(seo.notFound?.title, currentLocale)
+            ?? '404 — Page Not Found',
 
         htmlAttrs: {
           lang: currentLocale
@@ -72,17 +86,16 @@ export function useSeo(page = 'home', options = {}) {
       };
     }
 
-    // Назва проєкту
+    // Назва й опис проєкту
     const projectName = isProject
         ? getLocalized(project.title, currentLocale)
         : undefined;
 
-    // Опис проєкту
     const projectDescription = isProject
         ? getLocalized(project.description, currentLocale)
         : undefined;
 
-    // SEO-заголовок
+    // SEO-заголовок: власні метадані мають пріоритет
     const title = getLocalized(
         toValue(options.title),
         currentLocale
@@ -95,7 +108,7 @@ export function useSeo(page = 'home', options = {}) {
             : getLocalized(content.title, currentLocale)
     );
 
-    // SEO-опис
+    // SEO-опис: пропускаємо порожні значення
     const description = getLocalized(
         toValue(options.description),
         currentLocale
@@ -107,29 +120,11 @@ export function useSeo(page = 'home', options = {}) {
         currentLocale
     );
 
-    // Ключові слова
-    const keywords = getLocalized(
-        toValue(options.keywords),
-        currentLocale
-    ) ?? getLocalized(
-        project?.seo?.keywords,
-        currentLocale
-    ) ?? getLocalized(
-        content.keywords,
-        currentLocale
-    );
+    // Шлях без мовного префікса та кінцевого слеша
+    const cleanPath = route.path
+        .replace(/^\/(en|pl|de|fr)(?=\/|$)/, '')
+        .replace(/\/+$/, '') || '/';
 
-    const keywordsContent = Array.isArray(keywords)
-        ? keywords.join(', ')
-        : keywords;
-
-    // Шлях без мовного префікса
-    const cleanPath = route.path.replace(
-        /^\/(en|pl|de|fr)(?=\/|$)/,
-        ''
-    ) || '/';
-
-    // Базова адреса сайту
     const baseUrl = new URL(
         import.meta.env.BASE_URL,
         siteOrigin
@@ -147,8 +142,11 @@ export function useSeo(page = 'home', options = {}) {
       return new URL(path, baseUrl).href;
     };
 
-    // Канонічна адреса поточної сторінки
+    // Самопосилальний canonical для кожної мовної версії
     const canonicalUrl = localizedUrl(currentLocale);
+
+    // Українська адреса зберігає стабільний @id проєкту
+    const defaultCanonical = localizedUrl('uk');
 
     // Альтернативні мовні адреси
     const alternateLinks = supportedLocales.map(language => ({
@@ -157,26 +155,20 @@ export function useSeo(page = 'home', options = {}) {
       href: localizedUrl(language)
     }));
 
-    // Мова за замовчуванням
     alternateLinks.push({
       rel: 'alternate',
       hreflang: 'x-default',
-      href: localizedUrl('uk')
+      href: defaultCanonical
     });
-
-    // Основна українська адреса поточної сторінки
-    const defaultCanonical = localizedUrl('uk');
 
     // BreadcrumbList: навігаційна ієрархія
     const breadcrumbItems = [];
 
-    // Головна сторінка
     const homeBreadcrumb = {
       name: breadcrumbs.home[currentLocale],
       url: localizedUrl(currentLocale, '/')
     };
 
-    // Детальна сторінка проєкту
     if (isProject && projectName) {
       breadcrumbItems.push(
           homeBreadcrumb,
@@ -189,10 +181,7 @@ export function useSeo(page = 'home', options = {}) {
             url: canonicalUrl
           }
       );
-    }
-
-    // Звичайні сторінки, крім головної
-    else if (page !== 'home' && breadcrumbs[page]) {
+    } else if (page !== 'home' && breadcrumbs[page]) {
       breadcrumbItems.push(
           homeBreadcrumb,
           {
@@ -203,32 +192,40 @@ export function useSeo(page = 'home', options = {}) {
     }
 
     // SEO-зображення
-    const image = getLocalized(
-        toValue(options.image),
-        currentLocale
+    const imageUrl = getImageUrl(
+        getLocalized(toValue(options.image), currentLocale),
+        baseUrl
     );
 
-    // Формування абсолютної адреси зображення
-    const resolvedImage = image
-        ? new URL(image, baseUrl)
+    // FAQ: використовуємо те саме джерело, що й FAQSection.vue
+    const faqSource = page === 'home'
+        ? toValue(options.faq)
         : undefined;
 
-    const imageUrl = resolvedImage &&
-    ['http:', 'https:'].includes(resolvedImage.protocol)
-        ? resolvedImage.href
+    const faqItems = Array.isArray(faqSource)
+        ? faqSource
+            .map(item => ({
+              question: getLocalized(item.title, currentLocale),
+              answer: getLocalized(item.description, currentLocale)
+            }))
+            .filter(item => item.question && item.answer)
+        : [];
+
+    const faqTitle = page === 'home'
+        ? getLocalized(toValue(options.faqTitle), currentLocale)
         : undefined;
 
-    // Генеруємо структуровані дані JSON-LD
+    // Schema.org JSON-LD
     const structuredData = createStructuredData({
       canonical: canonicalUrl,
       title,
       description,
       locale: currentLocale,
-
-      // Навігаційна ієрархія
       breadcrumbs: breadcrumbItems,
 
-      // Інформація про проєкт
+      faq: faqItems,
+      faqTitle,
+
       project: isProject
           ? {
             name: projectName,
@@ -242,12 +239,11 @@ export function useSeo(page = 'home', options = {}) {
     return {
       title,
 
-      // Мова HTML-документа
       htmlAttrs: {
         lang: currentLocale
       },
 
-      // Schema.org JSON-LD
+      // Екрануємо "<", щоб текст не міг передчасно закрити script
       script: [
         {
           key: 'structured-data',
@@ -257,7 +253,6 @@ export function useSeo(page = 'home', options = {}) {
         }
       ],
 
-      // Canonical та Hreflang
       link: [
         {
           rel: 'canonical',
@@ -267,26 +262,11 @@ export function useSeo(page = 'home', options = {}) {
       ],
 
       meta: [
-
-        // Основний SEO-опис
-        {
-          name: 'description',
-          content: description
-        },
-
-        // Ключові слова
-        ...(keywordsContent
+        // SEO-опис
+        ...(description
             ? [{
-              name: 'keywords',
-              content: keywordsContent
-            }]
-            : []),
-
-        // Індексація сторінок проєктів
-        ...(isProject
-            ? [{
-              name: 'robots',
-              content: 'index, follow'
+              name: 'description',
+              content: description
             }]
             : []),
 
@@ -297,16 +277,18 @@ export function useSeo(page = 'home', options = {}) {
         },
         {
           property: 'og:site_name',
-          content: 'Serhii Lypianets — Web Developer'
+          content: siteName
         },
         {
           property: 'og:title',
           content: title
         },
-        {
-          property: 'og:description',
-          content: description
-        },
+        ...(description
+            ? [{
+              property: 'og:description',
+              content: description
+            }]
+            : []),
         {
           property: 'og:url',
           content: canonicalUrl
@@ -328,18 +310,19 @@ export function useSeo(page = 'home', options = {}) {
         // Twitter Card
         {
           name: 'twitter:card',
-          content: 'summary_large_image'
+          content: imageUrl ? 'summary_large_image' : 'summary'
         },
         {
           name: 'twitter:title',
           content: title
         },
-        {
-          name: 'twitter:description',
-          content: description
-        },
+        ...(description
+            ? [{
+              name: 'twitter:description',
+              content: description
+            }]
+            : []),
 
-        // Зображення Open Graph та Twitter
         ...(imageUrl
             ? [
               {

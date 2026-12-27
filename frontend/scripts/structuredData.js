@@ -7,12 +7,9 @@ const WEBSITE_ID = `${SITE_URL}#website`;
 export const personSchema = {
   '@type': 'Person',
   '@id': PERSON_ID,
-
   name: 'Сергій Липянець',
   alternateName: 'Serhii Lypianets',
-
   url: `${SITE_URL}about`,
-
   jobTitle: 'Frontend / Full-stack Developer',
 
   knowsAbout: [
@@ -24,6 +21,8 @@ export const personSchema = {
     'React.js',
     'Node.js',
     'Vite',
+    'Git',
+    'Frontend Development',
     'Full-stack Development',
     'Responsive Web Design'
   ],
@@ -38,19 +37,9 @@ export const personSchema = {
 export const websiteSchema = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
-
   name: 'Serhii Lypianets — Web Developer',
-
   url: SITE_URL,
-
-  inLanguage: [
-    'uk',
-    'en',
-    'pl',
-    'de',
-    'fr'
-  ],
-
+  inLanguage: ['uk', 'en', 'pl', 'de', 'fr'],
   publisher: {
     '@id': PERSON_ID
   }
@@ -63,14 +52,22 @@ export function createStructuredData({
                                        description,
                                        locale,
                                        project,
-                                       breadcrumbs = []
+                                       breadcrumbs = [],
+                                       faq = [],
+                                       faqTitle
                                      }) {
-
   // Шлях без базової адреси та мовного префікса
-  const route = new URL(canonical).pathname
-      .replace(new URL(SITE_URL).pathname, '')
+  const basePath = new URL(SITE_URL).pathname;
+  const pathname = new URL(canonical).pathname;
+
+  const route = (
+      pathname.startsWith(basePath)
+          ? pathname.slice(basePath.length)
+          : pathname
+  )
+      .replace(/^\/+/, '')
       .replace(/^(en|pl|de|fr)(\/|$)/, '')
-      .replace(/\/$/, '');
+      .replace(/\/+$/, '');
 
   // Типи основних сторінок
   const pageTypes = {
@@ -85,13 +82,9 @@ export function createStructuredData({
   const page = {
     '@type': pageTypes[route] || 'WebPage',
     '@id': `${canonical}#webpage`,
-
     url: canonical,
-
     name: title,
-
     description,
-
     inLanguage: locale,
 
     isPartOf: {
@@ -106,7 +99,6 @@ export function createStructuredData({
     };
   }
 
-  // Основні структуровані дані
   const graph = [
     personSchema,
     websiteSchema,
@@ -120,31 +112,23 @@ export function createStructuredData({
     const creativeWork = {
       '@type': 'CreativeWork',
       '@id': projectId,
-
       name: project.name,
-
       description: project.description,
-
       url: project.url,
 
       contributor: {
         '@id': PERSON_ID
       },
 
-      // Зображення проєкту
       ...(project.image
-          ? {
-            image: project.image
-          }
+          ? { image: project.image }
           : {})
     };
 
-    // Пов'язуємо сторінку з проєктом
     page.mainEntity = {
       '@id': projectId
     };
 
-    // Додаємо проєкт до загального графа
     graph.push(creativeWork);
   }
 
@@ -158,25 +142,43 @@ export function createStructuredData({
 
       itemListElement: breadcrumbs.map((item, index) => ({
         '@type': 'ListItem',
-
         position: index + 1,
-
         name: item.name,
-
         item: item.url
       }))
     };
 
-    // Пов'язуємо сторінку з навігаційною ієрархією
     page.breadcrumb = {
       '@id': breadcrumbId
     };
 
-    // Додаємо BreadcrumbList до загального графа
     graph.push(breadcrumbList);
   }
 
-  // Повертаємо Schema.org JSON-LD
+  // FAQ: секція головної сторінки, а не окрема FAQPage
+  if (route === '' && Array.isArray(faq) && faq.length > 0) {
+    page.hasPart = {
+      '@type': 'WebPageElement',
+      '@id': `${canonical}#faq`,
+
+      ...(faqTitle
+          ? { name: faqTitle }
+          : {}),
+
+      inLanguage: locale,
+
+      hasPart: faq.map(item => ({
+        '@type': 'Question',
+        name: item.question,
+
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer
+        }
+      }))
+    };
+  }
+
   return {
     '@context': 'https://schema.org',
     '@graph': graph

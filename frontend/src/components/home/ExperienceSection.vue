@@ -95,9 +95,9 @@ const setDefaultImage = (event) => {
                 <div>
                   {{ item.period }}
 
-                  <h4 class="title">
+                  <h3 class="h4 title">
                     {{ item.position }}
-                  </h4>
+                  </h3>
 
                   <p class="company">
                     {{ item.company }}

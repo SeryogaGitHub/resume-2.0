@@ -1,4 +1,3 @@
-
 const localized = (uk, en, pl, de, fr) => ({
   uk,
   en,
@@ -176,28 +175,6 @@ export const faqSection = {
           'Meine Priorität ist eine unbefristete, reguläre Beschäftigung sowie eine langfristige Zusammenarbeit mit Möglichkeiten zur beruflichen Weiterentwicklung und zum Karriereaufstieg, vorzugsweise mit einem Umzug ins Ausland. Ich bin sowohl für Remote-Arbeit als auch für die Arbeit im Büro offen. Aufgrund einer schweren Knieverletzung habe ich leichte Bewegungseinschränkungen, die von den Wetterbedingungen abhängen.',
 
           'Ma priorité est un emploi stable et déclaré ainsi qu’une collaboration à long terme offrant des possibilités de développement professionnel et d’évolution de carrière, idéalement avec une relocation à l’étranger. J’envisage aussi bien le télétravail que le travail au bureau. En raison d’une grave blessure au genou, je présente de légères limitations de mobilité qui varient selon les conditions météorologiques.'
-      )
-    },
-
-    {
-      id: 8,
-      title: localized(
-          'Чому ви залишили попереднє місце роботи та які були ваші обов’язки?',
-          'Why did you leave your previous job, and what were your responsibilities?',
-          'Dlaczego odszedłeś z poprzedniej pracy i jakie były Twoje obowiązki?',
-          'Warum haben Sie Ihre vorherige Arbeitsstelle verlassen und welche Aufgaben hatten Sie?',
-          'Pourquoi avez-vous quitté votre précédent emploi et quelles étaient vos responsabilités ?'
-      ),
-      description: localized(
-          'На попередньому місці роботи обіймав посаду Frontend Developer із жовтня 2018 року до вересня 2026 року — майже 8 років. На жаль, достатніх практичних можливостей для розвитку в напрямі Full-stack-розробки не було. Окрім основної спеціалізації, за нагальної потреби виконував обов’язки контент-менеджера, дизайнера, SEO-спеціаліста та тестувальника. Ракетні обстріли негативно вплинули на кількість основних довгострокових проєктів. Менеджер фінансово компенсував наступні два місяці. Домовилися залишатися на зв’язку з перспективою відновлення співпраці в разі стабілізації робочого процесу.',
-
-          'I worked as a Frontend Developer at my previous company from October 2018 to September 2026, for almost eight years. Unfortunately, there were limited practical opportunities to develop my full-stack skills. In addition to my main specialization, when urgently required, I performed tasks related to content management, design, SEO, and testing. Missile attacks negatively impacted the number of major long-term projects. My manager provided financial compensation for the following two months. We agreed to stay in touch with the possibility of resuming our collaboration once operations stabilize.',
-
-          'W poprzedniej firmie pracowałem jako Frontend Developer od października 2018 roku do września 2026 roku, czyli przez prawie osiem lat. Niestety nie miałem wystarczających możliwości praktycznego rozwoju w kierunku full-stack development. Oprócz głównej specjalizacji, w razie pilnej potrzeby wykonywałem również zadania związane z zarządzaniem treścią, projektowaniem, SEO i testowaniem. Ataki rakietowe negatywnie wpłynęły na liczbę głównych projektów długoterminowych. Menedżer zapewnił mi rekompensatę finansową za kolejne dwa miesiące. Uzgodniliśmy, że pozostaniemy w kontakcie z możliwością wznowienia współpracy po ustabilizowaniu procesu pracy.',
-
-          'Bei meinem vorherigen Arbeitgeber war ich von Oktober 2018 bis September 2026, also fast acht Jahre lang, als Frontend-Entwickler tätig. Leider gab es nur begrenzte praktische Möglichkeiten zur Weiterentwicklung im Full-Stack-Bereich. Neben meiner Hauptspezialisierung übernahm ich bei dringendem Bedarf auch Aufgaben im Content-Management, Design, SEO und Testing. Raketenangriffe wirkten sich negativ auf die Anzahl der wichtigsten langfristigen Projekte aus. Mein Manager gewährte mir eine finanzielle Entschädigung für die folgenden zwei Monate. Wir vereinbarten, in Kontakt zu bleiben und die Zusammenarbeit möglicherweise wieder aufzunehmen, sobald sich die Arbeitsabläufe stabilisieren.',
-
-          'J’ai travaillé comme développeur frontend dans mon entreprise précédente d’octobre 2018 à septembre 2026, soit près de huit ans. Malheureusement, les possibilités pratiques de développement de mes compétences full-stack étaient limitées. En complément de ma spécialisation principale, j’assurais également, en cas de besoin urgent, des tâches liées à la gestion de contenu, au design, au SEO et aux tests. Les frappes de missiles ont eu un impact négatif sur le nombre de projets principaux à long terme. Mon responsable m’a accordé une compensation financière pour les deux mois suivants. Nous avons convenu de rester en contact avec la possibilité de reprendre notre collaboration une fois l’activité stabilisée.'
       )
     }
   ]

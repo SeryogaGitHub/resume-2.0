@@ -1,4 +1,3 @@
-
 const localized = (uk, en, pl, de, fr) => ({
   uk,
   en,
@@ -8,6 +7,14 @@ const localized = (uk, en, pl, de, fr) => ({
 });
 
 export const header = {
+  menuLabel: localized(
+      'Меню навігації',
+      'Navigation menu',
+      'Menu nawigacyjne',
+      'Navigationsmenü',
+      'Menu de navigation'
+  ),
+
   navigation: {
     home: localized(
         'Головна',

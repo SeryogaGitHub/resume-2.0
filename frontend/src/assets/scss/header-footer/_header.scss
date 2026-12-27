@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '@scss/variables' as *;
 @use '@scss/mixins/media-queries' as *;
 
@@ -8,6 +9,10 @@
   border-bottom: 1px solid $border-color;
   background: $white;
   padding: 4px 0;
+
+  a{
+    color: color.scale($black, $lightness: 20%);
+  }
 
   .center {
     display: flex;

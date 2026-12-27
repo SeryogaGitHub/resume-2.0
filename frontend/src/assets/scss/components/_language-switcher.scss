@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use '@scss/variables' as *;
+
 .language-switcher {
   display: flex;
   align-items: center;
@@ -13,7 +16,7 @@
     background: transparent;
     padding: 7px 10px;
     border-radius: 20px;
-    color: #777;
+    color: color.scale($black, $lightness: 20%);
     font-size: 13px;
     font-weight: 500;
     transition:
@@ -22,7 +25,6 @@
             transform 0.3s ease;
 
     &:hover {
-      color: #111;
       transform: translateY(-2px);
     }
 

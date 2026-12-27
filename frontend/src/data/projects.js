@@ -664,16 +664,36 @@ export const projects = [
     ),
 
     description: localized(
-        'В процесі розробки'
+        'Промосайт юридичних послуг Lawvare із сучасним адаптивним інтерфейсом. Представлення напрямів юридичної практики, прикладів справ, відгуків клієнтів та можливостей співпраці. Frontend-розробка на Vue.js із використанням інтерактивних компонентів, слайдерів та анімацій.',
+
+        'Promotional website for Lawvare legal services featuring a modern responsive interface. Showcasing legal practice areas, case studies, client testimonials and collaboration opportunities. Frontend development using Vue.js, interactive components, sliders and animations.',
+
+        'Strona promocyjna usług prawnych Lawvare z nowoczesnym, responsywnym interfejsem. Prezentacja obszarów praktyki prawnej, przykładów spraw, opinii klientów oraz możliwości współpracy. Frontend oparty na Vue.js z interaktywnymi komponentami, sliderami i animacjami.',
+
+        'Werbewebsite für die Rechtsdienstleistungen von Lawvare mit einer modernen, responsiven Benutzeroberfläche. Präsentation juristischer Tätigkeitsbereiche, Fallbeispiele, Kundenbewertungen und Möglichkeiten zur Zusammenarbeit. Frontend-Entwicklung mit Vue.js, interaktiven Komponenten, Slidern und Animationen.',
+
+        'Site promotionnel des services juridiques de Lawvare doté d’une interface moderne et responsive. Présentation des domaines de pratique juridique, des études de cas, des témoignages clients et des possibilités de collaboration. Développement frontend avec Vue.js, composants interactifs, carrousels et animations.'
     ),
 
     seo: {
       title: localized(
-          'В процесі розробки'
+          'Lawvare — промосайт юридичних послуг | Vue.js',
+          'Lawvare — Legal Services Website | Vue.js',
+          'Lawvare — strona usług prawnych | Vue.js',
+          'Lawvare — Website für Rechtsdienstleistungen | Vue.js',
+          'Lawvare — site de services juridiques | Vue.js'
       ),
 
       description: localized(
-          'В процесі розробки'
+          'Frontend-розробка адаптивного промосайту Lawvare для юридичних послуг. Vue.js, SCSS, інтерактивні компоненти, слайдери та анімації.',
+
+          'Frontend development of the responsive Lawvare legal services website using Vue.js, SCSS, interactive components, sliders and animations.',
+
+          'Frontend responsywnej strony usług prawnych Lawvare z wykorzystaniem Vue.js, SCSS, interaktywnych komponentów, sliderów i animacji.',
+
+          'Frontend-Entwicklung der responsiven Lawvare-Website für Rechtsdienstleistungen mit Vue.js, SCSS, interaktiven Komponenten, Slidern und Animationen.',
+
+          'Développement frontend du site responsive de services juridiques Lawvare avec Vue.js, SCSS, composants interactifs, carrousels et animations.'
       )
     },
 

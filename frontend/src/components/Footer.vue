@@ -26,8 +26,8 @@ const content = computed(() => ({
       <div class="bottom">
         <div class="info-contact item">
           <div>
-            <h5 class="font-weight-4">{{ content.location }}</h5>
-            <h5 class="font-weight-4">{{ content.time }}</h5>
+            <p class="h5 font-weight-4">{{ content.location }}</p>
+            <p class="h5 font-weight-4">{{ content.time }}</p>
           </div>
 
           <div class="mt-60">
@@ -41,7 +41,7 @@ const content = computed(() => ({
         
         <div class="item">
           <div>
-            <h4>{{ content.titleMenu }}</h4>
+            <h3 class="h4">{{ content.titleMenu }}</h3>
 
             <MainNav />
           </div>
@@ -49,7 +49,7 @@ const content = computed(() => ({
 
         <div class="item">
           <div>
-            <h4>{{ content.titleNeatwork }}</h4>
+            <h3 class="h4">{{ content.titleNeatwork }}</h3>
 
             <Network />
           </div>

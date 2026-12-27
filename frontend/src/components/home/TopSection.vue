@@ -67,7 +67,7 @@ const { locale } = useI18n();
         </div>
 
         <div v-gsap="{ y: -60, duration: 1 }" class="image">
-          <img src="@img/photo.jpg" fetchpriority="high" :alt="topSection.title[locale]">
+          <img src="@img/photo.jpg" width="1200" height="1029" fetchpriority="high" :alt="topSection.title[locale]">
         </div>
       </div>
     </div>

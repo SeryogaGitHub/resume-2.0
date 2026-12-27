@@ -54,7 +54,7 @@ const projectImage = (image) => {
     >
 
     <div class="flex mt-20">
-      <h5 class="break-word">{{ project.title }}</h5>
+      <h3 class="h5 break-word">{{ project.title }}</h3>
       <p>{{ project.year }}</p>
     </div>
   </RouterLink>

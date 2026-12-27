@@ -32,7 +32,7 @@ watch(locale, () => {
 </script>
 
 <template>
-  <section class="faq-section section">
+  <section id="faq" class="faq-section section">
     <div class="center">
       <h2
         :key="locale"
@@ -58,9 +58,9 @@ watch(locale, () => {
                 v-gsap
             >
 
-            <h4 v-gsap class="mt-24 mb-0">
+            <p v-gsap class="h4 mt-24 mb-0">
               {{ content.subtitle }}
-            </h4>
+            </p>
           </div>
         </div>
 

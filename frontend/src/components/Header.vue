@@ -6,6 +6,7 @@ import logo from '@/assets/image/logo.svg';
 import {localePath} from "@/components/utils/localePath.js";
 import {useI18n} from "vue-i18n";
 const {locale} = useI18n();
+import { header } from '@data/header';
 
 const btnMenu = ref(false);
 
@@ -29,19 +30,23 @@ onUnmounted(() => {
         <img :src="logo" alt="logo">
       </RouterLink>
 
-      <MainNav />
+      <MainNav id="main-navigation" />
 
       <LanguageSwitcher />
 
       <button
-          class="btn-menu"
-          :class="{ open: btnMenu }"
-          @click="btnMenu = !btnMenu"
+        type="button"
+        class="btn-menu"
+        :class="{ open: btnMenu }"
+        :aria-label="header.menuLabel[locale]"
+        :aria-expanded="btnMenu"
+        aria-controls="main-navigation"
+        @click="btnMenu = !btnMenu"
       >
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
       </button>
     </div>
   </header>
