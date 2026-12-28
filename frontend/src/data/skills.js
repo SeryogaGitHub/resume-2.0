@@ -1,4 +1,3 @@
-
 const localized = (uk, en, pl, de, fr) => ({
   uk,
   en,
@@ -118,6 +117,24 @@ export const skills = [
   },
   {
     id: 7,
+    name: 'SEO (Technical & On-page)',
+    experience: localized(
+        '1+ рік',
+        '1+ year',
+        '1+ rok',
+        '1+ Jahr',
+        '1+ an'
+    ),
+    description: localized(
+        'Маю практичний досвід технічної та внутрішньої SEO-оптимізації. Працюю з Google Search Console, PageSpeed Insights та Lighthouse. Налаштовую індексацію, sitemap.xml, robots.txt, метатеги, багатомовне SEO та статичну генерацію сторінок (SSG). Оптимізую швидкість завантаження, зображення та HTML-структуру. Використовую AI для SEO-аудиту, аналізу та усунення технічних помилок.',
+        'I have practical experience in technical and on-page SEO. I work with Google Search Console, PageSpeed Insights and Lighthouse. I configure indexing, sitemap.xml, robots.txt, meta tags, multilingual SEO and static site generation (SSG). I optimize loading performance, images and HTML structure. I use AI for SEO audits, analysis and technical troubleshooting.',
+        'Mam praktyczne doświadczenie w technicznym SEO i optymalizacji On-page. Pracuję z Google Search Console, PageSpeed Insights i Lighthouse. Konfiguruję indeksowanie, sitemap.xml, robots.txt, metatagi, wielojęzyczne SEO oraz statyczne generowanie stron (SSG). Optymalizuję szybkość ładowania, obrazy i strukturę HTML. Wykorzystuję AI do audytów SEO, analizy i usuwania błędów technicznych.',
+        'Ich habe praktische Erfahrung in technischer SEO und Onpage-Optimierung. Ich arbeite mit Google Search Console, PageSpeed Insights und Lighthouse. Ich konfiguriere die Indexierung, sitemap.xml, robots.txt, Meta-Tags, mehrsprachige SEO und statische Seitengenerierung (SSG). Ich optimiere Ladezeiten, Bilder und HTML-Strukturen. Ich nutze KI für SEO-Audits, Analysen und technische Fehlerbehebung.',
+        'J’ai une expérience pratique en SEO technique et en optimisation On-page. Je travaille avec Google Search Console, PageSpeed Insights et Lighthouse. Je configure l’indexation, sitemap.xml, robots.txt, les balises meta, le SEO multilingue et la génération de pages statiques (SSG). J’optimise les temps de chargement, les images et la structure HTML. J’utilise l’IA pour les audits SEO, les analyses et la résolution des problèmes techniques.'
+    )
+  },
+  {
+    id: 8,
     name: 'PHP',
     experience: localized(
         '14+ років',
@@ -135,7 +152,7 @@ export const skills = [
     )
   },
   {
-    id: 8,
+    id: 9,
     name: 'LESS',
     experience: localized(
         '12+ років',
@@ -153,7 +170,7 @@ export const skills = [
     )
   },
   {
-    id: 9,
+    id: 10,
     name: 'MySQL',
     experience: localized(
         '14+ років',
@@ -171,7 +188,7 @@ export const skills = [
     )
   },
   {
-    id: 10,
+    id: 11,
     name: 'Tailwind CSS',
     experience: localized(
         '6 проєктів',
@@ -189,7 +206,7 @@ export const skills = [
     )
   },
   {
-    id: 11,
+    id: 12,
     name: 'React Native',
     experience: localized(
         '4 проєкти',
@@ -207,7 +224,7 @@ export const skills = [
     )
   },
   {
-    id: 12,
+    id: 13,
     name: localized(
         'Методологія БЕМ',
         'BEM Methodology',
@@ -231,7 +248,7 @@ export const skills = [
     )
   },
   {
-    id: 13,
+    id: 14,
     name: 'Git, GitHub, GitLab',
     experience: localized(
         '10+ років',
@@ -249,7 +266,7 @@ export const skills = [
     )
   },
   {
-    id: 14,
+    id: 15,
     name: 'Bootstrap',
     experience: localized(
         '12+ років',
@@ -267,7 +284,7 @@ export const skills = [
     )
   },
   {
-    id: 15,
+    id: 16,
     name: 'jQuery',
     experience: localized(
         '13+ років',
@@ -285,7 +302,7 @@ export const skills = [
     )
   },
   {
-    id: 16,
+    id: 17,
     name: 'NPM',
     experience: localized(
         '13+ років',
@@ -303,7 +320,7 @@ export const skills = [
     )
   },
   {
-    id: 17,
+    id: 18,
     name: 'Gulp',
     experience: localized(
         '8+ років',
@@ -321,7 +338,7 @@ export const skills = [
     )
   },
   {
-    id: 18,
+    id: 19,
     name: 'Vite',
     experience: localized(
         '2+ роки',
@@ -339,7 +356,7 @@ export const skills = [
     )
   },
   {
-    id: 19,
+    id: 20,
     name: 'HTML Email',
     experience: localized(
         '6+ років',
@@ -357,7 +374,7 @@ export const skills = [
     )
   },
   {
-    id: 20,
+    id: 21,
     name: 'OpenCart',
     experience: localized(
         '5+ років',
@@ -375,7 +392,7 @@ export const skills = [
     )
   },
   {
-    id: 21,
+    id: 22,
     name: 'WordPress',
     experience: localized(
         '5+ років',
